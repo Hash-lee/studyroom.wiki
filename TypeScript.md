@@ -88,4 +88,16 @@ type PositionY = {y: number};
 type Position = PositionX & PositionY;
 ```
 위와 같이 속성 `x`와 `y`를 가지는 새로운 type을 만들 수도 있다.<br>
-`type`으로 만들어낸 type 변수는 재정의가 불가능하다.
+`type`으로 만들어낸 type 변수는 재정의가 불가능하다.<br>
+
+## Literal types
+변수에 들어올 데이터 타입 뿐만 아니라 들어올 데이터 자체를 엄격하게 관리할 수 있다.
+```ts
+let sel: "A" | "B";
+```
+위 경우 변수 `sel`에는 `"A"`와 `"B"`만 들어올 수 있다.<br>
+사용할 변수에 몇 개 안되는 항목 내에서만 입력이 들어올 경우 literal type을 통해 변수를 제한할 수 있다.<br>
+함수의 인자에도 특정 타입의 자료만 들어오도록 사용할 수 있다.<br>
+위의 예시에서 `sel`은 `"A"`와 `"B"`라는 `type`을 허용한 것이지 문자형 자료를 허용한 것이 아님에 주의한다.<br>
+특정 자료 뒤에 `as const`나 `object` 인자 앞에 `readonly`를 붙이는 등을 통해서도<br>
+literal type과 동일하게 동작하도록 설정할 수 있다.<br>
