@@ -1,3 +1,13 @@
+##
+`js`파일로 자동 변환
+```bash
+tsc -w
+```
+특정 파일 변환
+```bash
+tsc 파일명.ts
+```
+
 ## 형식
 * `string`
 * `number`
@@ -101,3 +111,14 @@ let sel: "A" | "B";
 위의 예시에서 `sel`은 `"A"`와 `"B"`라는 `type`을 허용한 것이지 문자형 자료를 허용한 것이 아님에 주의한다.<br>
 특정 자료 뒤에 `as const`나 `object` 인자 앞에 `readonly`를 붙이는 등을 통해서도<br>
 literal type과 동일하게 동작하도록 설정할 수 있다.<br>
+## type alias
+type alias에 함수 `type`을 저장해서 사용할 수 있다.
+아래와 같이 화살표 함수를 사용하면 깔끔하게 만들 수 있다.
+```ts
+type FuncType = (arg1 :string) => number;
+
+let myFunc: FuncType = function(arg) {
+    return res;
+}
+```
+이렇게 만든 함수는 함수 표현식을 사용해서 만들어야 한다.
