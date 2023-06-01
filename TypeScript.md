@@ -48,13 +48,44 @@ function 함수(인자?: number) {}
 function 함수(인자: number | undefined) {}
 ```
 여기서 `?`는 아래 `undefined`를 허용하는 것과 같다.<br>
-인자의 상태가 `optional`하거나 여러 종류의 인자가 들어올 수 있는 경우 `narrowing`을 해야한다.<br>
+인자의 상태가 `optional`하거나 여러 종류의 인자가 들어올 수 있는 경우 narrowing을 해야 한다.<br>
 <br>
-`narrowing`은 `in`, `typeof` 등 여러 방법을 통해 상황을 확정지어주면 가능하다.
-`assrtion`을 사용할 수도 있다.
+## narrowing과 assertion
+narrowing은 `in`, `typeof` 등 여러 방법을 통해 상황을 확정 지어주면 가능하다.
+assrtion을 사용할 수도 있다.
 ```ts
 let array :number[] = [];
 array[0] = x as number; // <number>array[0];
 ```
-위의 "as number" 부분이 `assertion` 문법으로, `narrowing`할 때 사용하며<br>
+위의 "as number" 부분이 assertion 문법으로, narrowing할 때 사용하며<br>
 무슨 타입이 들어올 지 확신이 있을 때 사용한다.<br>
+때문에 assertion은 주로 디버깅이나 특정한 상황에 유용하고 일반적으로는 `if`문을 사용한다.<br>
+변수가 `array` 자료인지 확인하려면 `typeof`가 아닌 `Array.isArray()` 등의 방법을 써야한다.<br>
+<br>
+## type alias
+type명이 너무 길면 변수에 해당 타입을 할당해서 사용할 수 있다.<br>
+```ts
+type MyType = string | number | undefined;
+let myVar :MyType = "new type!";
+```
+특히 `object`를 다룰 때 다양한 항목에 따라 코드가 길어지는 것을 방지할 수 있다.<br>
+<br>
+TypeScript에서는 JavaScript에서 `const`에 할당된 `object`의 내부 항목이 바뀌는 것에 대해 에러를 발생시킬 수 있다.<br>
+```ts
+type StrictType = {
+  readonly name: string
+}
+const myObect :StrictType = {name: "myName"};
+myObject.name = "otherName";
+```
+단, TypeScript에서는 에러가 발생하고 있지만 실제 JavaScript에서의 변환이 막히지는 않는다.<br>
+<br>
+`type`으로 선언한 형식 또한 다시 `type`을 사용하거나 union type으로 설정할 수 있다.<br>
+```ts
+type PositionX = {x: number};
+type PositionY = {y: number};
+
+type Position = PositionX & PositionY;
+```
+위와 같이 속성 `x`와 `y`를 가지는 새로운 type을 만들 수도 있다.<br>
+`type`으로 만들어낸 type 변수는 재정의가 불가능하다.
