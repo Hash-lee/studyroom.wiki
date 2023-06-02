@@ -121,4 +121,13 @@ let myFunc: FuncType = function(arg) {
     return res;
 }
 ```
-이렇게 만든 함수는 함수 표현식을 사용해서 만들어야 한다.
+이렇게 만든 함수는 함수 표현식을 사용해서 만들어야 한다.<br><br>
+## HTML 조작
+TypeScript에서의 HTML조작은 조금의 주의사항이 존재한다.<br>
+우선 `.ts`파일을 HTML파일 `script src`에 넣을 수 없다.<br>
+또한 `querySelector`를 사용해서 요소를 선택하면 타입이 `Element | null`인 union type을 가진다.<br>
+때문에 narrowing을 통해 변수에 대한 확인이 필요하다.<br>
+### narrowing 방법
+- `if`, `instanceof`, `as`, `?`<br>
+<br>
+찾는 항목에 따라서 `Element`, `HTMLAnchorElement`, `HTMLButtonElement`, `HTMLHeadingElement` 등 경우에 따라 확인한다.
