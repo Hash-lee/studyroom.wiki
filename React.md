@@ -30,3 +30,40 @@ state를 변경할 때는 state 변경 함수`b`를 사용하고, 함수 인자�
 ## map 반복문
 중괄호(`{}`) 안에 `list`등에 `.map()` 함수를 통해 원하는 html 데이터를 `return`값으로 받으면 반복된다.<br>
 이 때 `map`함수에는 두 인자를 쓸 수 있는데, 첫 번째 인자는 `list`요소이고 두 번째 인자는 인덱스 값이다.<br>
+<br>
+## props
+부모 component에서 자식 component로 자료를 전송하는 방법이다.<br>
+방법은 컴포넌트를 불러오는 단계에서 아래와 같이 사용하는 것이다.<br>
+```js
+<Child propsData = { parentData }/>
+
+function Child(props){
+  return (
+    <div>{ props.propsData }</div>
+  )
+}
+```
+reaact에서 state 공유는 부모에서 자식으로 단방향 전송만 가능하다.<br>
+## class component
+예전 react에서 사용하던 `class` component 문법을 만날 수도 있다.<br>
+```js
+class myComponent extends React.Component {
+  constructor(props){
+    super(props)
+    this.state = {
+      //object 형태로 state 저장
+    }
+  }
+  render(){
+    return (
+      <div>내용내용</div>
+      <div>{ this.state.원하는 자료 }</div>
+    )
+  }
+}
+```
+위와 같은 방식으로 사용하였으며 `state`를 변경하기 위해선 아래와 같은 문법을 사용한다.
+```js
+()=>{this.setState({변경할state: 변경할 값})}
+```
+예전의 코드로 작성된 환경에서 통일성을 위해 작성하는 것이 아니라면 현재의 `function` 코드가 훨씬 직관적이다.
