@@ -66,4 +66,24 @@ class myComponent extends React.Component {
 ```js
 ()=>{this.setState({변경할state: 변경할 값})}
 ```
-예전의 코드로 작성된 환경에서 통일성을 위해 작성하는 것이 아니라면 현재의 `function` 코드가 훨씬 직관적이다.
+예전의 코드로 작성된 환경에서 통일성을 위해 작성하는 것이 아니라면 현재의 `function` 코드가 훨씬 직관적이다.<br>
+<br>
+## router
+`react`에서 `router`는 `react-`
+```ts
+<Routes>
+  <Route path="/" element={component}> <Route/>
+  <Route path="/detail" element={ <Detail/> }>
+    <Route path="member" element={ <Detail/> }>
+  <Route/>
+
+
+  <Route path="*" element={ 404 }> <Route/>
+
+<Routes/>
+```
+와 같이 사용할 수 있다.<br/>
+`Link`나 `navigation` 등은 상황에 알맞게 사용하면 된다.<br/>
+nested router의 경우 `Outlet`과 함께 사용해서 페이지 일부에 특정 요소를 넣을 수 있다.<br/>
+<br/>
+parameter는 `useParams`를 이용해서 경로에 `:param`으로 설정한 `param`을 가져와서 사용하면 된다.
