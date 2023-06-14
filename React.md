@@ -9,6 +9,7 @@ React에서의 HTML 구조는 `return` 뒤(괄호)에 나열된다.<br>
 Vue와 마찬가지로 하나의 App 또는 Component는 하나의 태그 안에 구조를 갖는다.<br>
 `return` 뒤의 HTML 값은 2개 이상의 최상위 태그를 병렬적으로 가질 수 없다.<br>
 구조상 병렬이 필요하다면 react에서는 `<></>`로 묶어서 사용할 수 있다.<br>
+<br>
 ## state
 자료를 잠시 저장하고 호출해서 사용할 때는 자바스크립트와 같이 변수를 사용하면 된다.<br>
 React에서 자료를 보관하려면 `useState`를 이용해 state를 이용할 수 있다.<br>
@@ -44,6 +45,7 @@ function Child(props){
 }
 ```
 reaact에서 state 공유는 부모에서 자식으로 단방향 전송만 가능하다.<br>
+<br>
 ## class component
 예전 react에서 사용하던 `class` component 문법을 만날 수도 있다.<br>
 ```js
@@ -82,8 +84,67 @@ class myComponent extends React.Component {
 
 <Routes/>
 ```
-와 같이 사용할 수 있다.<br/>
-`Link`나 `navigation` 등은 상황에 알맞게 사용하면 된다.<br/>
-nested router의 경우 `Outlet`과 함께 사용해서 페이지 일부에 특정 요소를 넣을 수 있다.<br/>
-<br/>
-parameter는 `useParams`를 이용해서 경로에 `:param`으로 설정한 `param`을 가져와서 사용하면 된다.
+와 같이 사용할 수 있다.<br>
+`Link`나 `navigation` 등은 상황에 알맞게 사용하면 된다.<br>
+nested router의 경우 `Outlet`과 함께 사용해서 페이지 일부에 특정 요소를 넣을 수 있다.<br>
+<br>
+parameter는 `useParams`를 이용해서 경로에 `:param`으로 설정한 `param`을 가져와서 사용하면 된다.<br>
+<br>
+## Life Cycle
+react의 life cycle을 알아보자.<br>
+- **`useEffect`**<br><br>
+  `mount`, `update`시 코드를 실행시키는 hook로 렌더링이 완료된 후 동작한다. side effect에서 유래된 명칭으로, 복잡한 과정이나 타이머, 서버와의 통신 등이 이 곳에 들어가면 성능 향상을 기대할 수 있다.
+
+  `useEffect` 끝에 dependancy(`[]`)를 포함시키면 해당 리스트 내의 변수가 변할 때 해당 `useEffect`가 실행되어 쓸 데 없는 코드 실행을 방지할 수 있다. `[]`과 같이 빈 배열을 지정하면 `mount`단계에서 1회만 실행된다.
+
+  `useEffect`에서 `return`문에 쓰이는 함수는 해당 `useEffect`가 실행되기 전에 동작한다.
+
+  ```ts
+  useEffect(()-> {
+    let a = setTimeout(()=> {alert('야호')}, 2000);
+  
+    return () => {
+      clearTimeout(a)
+    }
+  }, [])
+  ```
+  위 코드와 같은 형식으로 데이터 통신이나 기타 상호 작용할 때 clean up code를 작성할 수 있다.
+
+  `useEffect`의 `return` 함수는 `mount`시 실행되지 않고, `unmount`에는 실행되는 특징을 가지고 있다. 때문에 `unmount`때 실행되는 코드로도 활용할 수 있다.<br>
+<br>
+## 상태 관리
+component의 깊이가 깊어지면 `props`로 코드를 구성하기에 어려움이 있다.<br>
+이를 해결하기 위한 방법으로 Context API가 있지만, Context API를 사용하면 쓸 데 없는 리렌더링과 Context 변수 사용에 따라 컴포넌트 재활용이 불편해지는 문제가 발생한다.<br>
+때문에 주로 외부 라이브러리인 `redux`, `recoil` 등으로 상태관리를 한다.<br>
+### redux
+`props`를 사용하지 않고 전체 컴포넌트에서 변수를 가져다 쓸 수 있도록 만들어주는 라이브러리이다.<br>
+`redux`를 위한 js(또는 ts) 파일을 하나 만들고, 라이브러리에서 store를 import한 뒤 `Provider`를 `index.js`에서 import하여 사용하면 된다.<br>
+```ts
+import { configureStore, createSlice } from '@reduxjs/toolkit'
+
+let user = createSlice({
+  name : 'user',
+  initialState : 'kim'
+})
+
+export default configureStore({
+  reducer: {
+    user : user.reducer
+  }
+}) 
+```
+위 같은 형식으로 store에 저장하고,
+```ts
+import { useSelector } from "react-redux"
+
+function Cart(){
+  let kim = useSelector((state) => { return state.user } )
+  console.log(kim)
+
+  return (생략)
+}
+```
+원하는 곳에서 Object 형태로 뽑아서 활용할 수 있다.<br>
+`redux`에서 state를 변경하려면 `createSlice`를 사용할 때 `reducers`라는 이름으로 함수를 생성한다.<br>
+또한 이를 `export`해서 내보내고, 사용할 위치에서 이를 `import`해서 사용해야 한다.
+이를 위해서 `useDispatch`라는 함수를 `react-redux`로부터 `import`하여 `useDispatch(state변경함수(변경할 값))`
