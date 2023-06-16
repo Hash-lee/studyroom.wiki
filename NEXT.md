@@ -8,3 +8,23 @@
 이렇게 하면 `폴더명`으로 라우트가 생성되며 `page.js`파일에 `export`하면 컴포넌트로 사용된다.<br>
 <br>
 `NEXT`에서는 `a`태그 대신 `Link`태그를 `next/link`에서 `import`하여 사용한다.<br>
+> `navbar`에 `Link`를 사용하는 예시
+```ts
+import Link from "next/link";
+import './globals.css';
+
+export default function RootLayout({ children }) {
+  return (
+    <html lang="en">
+      <head />
+      <body>
+        <div className="navbar">
+          <Link href="/">Home</Link>
+          <Link href="/list">List</Link>
+        </div>
+        {children}
+      </body>
+    </html>
+  )
+} 
+```
